@@ -1,0 +1,55 @@
+.file_db_header {
+    display: flex;
+    justify-content: space-around;
+    margin-bottom: 10px;
+}
+
+.file_db_header div {
+    font-weight: bold;
+    padding: 5px;
+}
+
+.header-mapping {
+    display: flex;
+    margin-bottom: 5px;
+    display: flex;
+    justify-content: space-around;
+}
+
+.header-mapping div {
+    padding: 5px;
+}
+
+.file-header {
+    width: 200px;
+    overflow-wrap: break-word;
+    display: flex;
+    justify-content: space-around;
+}
+
+.db-header {
+    width: 200px;
+    display: flex;
+    justify-content: space-around;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    text-align: left;
+    align-content: left;
+    padding: 8px;
+    border: 1px solid #ddd;
+}
+
+select {
+    width: 100%;
+}
+
+button {
+    display: block;
+    margin: auto;
+}

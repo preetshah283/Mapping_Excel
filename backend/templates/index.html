@@ -1,0 +1,82 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mapping Excel Files</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+<body>
+    <h1>Excel Header Mapping</h1>
+
+    {% with messages = get_flashed_messages() %}
+        {% if messages %}
+            <ul class=flashes>
+            {% for message in messages %}
+                <li>{{ message }}</li>
+            {% endfor %}
+            </ul>
+        {% endif %}
+    {% endwith %}
+
+
+    <form action="/" method="post" enctype="multipart/form-data">
+        Excel File: <input name="excel_file" type="file" accept=".xlsx">
+        <input type="submit" value="Upload">
+    </form>
+
+    <br>
+
+    {% if file_headers %}
+    <!-- <form action="/map_headers" method="post"> -->
+    <form action="{{ url_for('map_headers') }}" method="post" onsubmit="return validateDropdowns()">
+        <table>
+            <thead>
+                <tr>
+                    <!-- <div class="file_db_header"> -->
+                        <th><div>File Headers</div></th>
+                        <th><div>DB Headers</div></th>
+                        <th>Action</th>
+                    <!-- </div> -->
+                </tr>
+            </thead>   
+            <tbody>
+                {% for header in file_headers %}
+                <tr>
+                    <!-- <div class="header-mapping"> -->
+                        <!-- <td><div class="file-header"></div></td> -->
+                        <td>{{ header }}</td>
+                        
+                        <!-- <div class="db-header"> -->
+                            <td>
+                                <select name="mapping_{{ header }}" id="select_{{ header }}">
+                                    <option value="">Select a header</option>
+                                    {% for db_header in db_headers %}
+                                    <option value="{{ db_header }}">{{ db_header }}</option>
+                                    {% endfor %}
+                                    <option value="Ignore">Ignore</option>
+                                </select>
+                            </td>
+                            <td>
+                                <!-- <button type="button" onclick="addHeader('{{ header }}')">Add New Header</button> -->
+                                <button type="button" onclick="addHeader()">Add New Header</button>
+                            </td>
+                        <!-- </div> -->
+                    <!-- </div> -->
+                </tr>
+                {% endfor %}
+            </tbody> 
+            <input type="submit" value="Save Mappings" align="center">
+        </table>
+    </form>
+    {% endif %}
+
+    <script src="{{ url_for('static', filename='js/script.js') }}">
+        if (window.history.replaceState) {
+            window.history.replaceState(null, null, window.location.href);
+        }
+    </script>
+</body>
+</html>
